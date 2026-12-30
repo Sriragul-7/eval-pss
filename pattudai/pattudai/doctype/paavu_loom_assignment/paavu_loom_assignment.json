@@ -1,0 +1,354 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "autoname": "PLA-.#####",
+ "creation": "2026-12-29 19:03:06.902383",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "weaver_details_section",
+  "weaver",
+  "supplier",
+  "company",
+  "weaver_warehouse",
+  "loom_id",
+  "loom_type",
+  "column_break_nidh",
+  "paavu_details_section",
+  "paavu_item",
+  "paavu_serial_no",
+  "assigned_date",
+  "material_transfer",
+  "subcontracting_order",
+  "finished_item",
+  "production_progress_section",
+  "capacity",
+  "opening_production",
+  "produced_qty",
+  "remaining_qty",
+  "completion_percentage",
+  "status",
+  "replacement_planning_section",
+  "replacement_threshold",
+  "replacement_status",
+  "work_order",
+  "closure_information_section",
+  "early_closure_requested",
+  "closure_reason",
+  "production_shortfall",
+  "approved_by",
+  "closure_date",
+  "remarks",
+  "next_planned_paavu",
+  "opening_production_cutoff",
+  "average_weekly_production",
+  "expected_exhaustion_date",
+  "replacement_required_by",
+  "replacement_serial_no"
+ ],
+ "fields": [
+  {
+   "fieldname": "weaver_details_section",
+   "fieldtype": "Section Break",
+   "label": "Weaver Details"
+  },
+  {
+   "fieldname": "weaver",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Weaver",
+   "options": "Weaver Profile",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "weaver.supplier",
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "weaver.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "weaver.weaver_warehouse",
+   "fieldname": "weaver_warehouse",
+   "fieldtype": "Link",
+   "label": "Weaver Warehouse",
+   "options": "Warehouse",
+   "read_only": 1
+  },
+  {
+   "fieldname": "loom_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Loom ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "loom_type",
+   "fieldtype": "Select",
+   "label": "Loom Type",
+   "options": "Dropbox\nUnderpick\nDobby",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_nidh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "paavu_details_section",
+   "fieldtype": "Section Break",
+   "label": "Paavu Details"
+  },
+  {
+   "fieldname": "paavu_item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Paavu Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "paavu_serial_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Paavu Serial No",
+   "options": "Serial No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "assigned_date",
+   "fieldtype": "Date",
+   "label": "Assigned Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "material_transfer",
+   "fieldtype": "Link",
+   "label": "Material Transfer",
+   "options": "Stock Entry"
+  },
+  {
+   "fieldname": "subcontracting_order",
+   "fieldtype": "Link",
+   "label": "Subcontracting Order",
+   "options": "Subcontracting Order"
+  },
+  {
+   "fieldname": "finished_item",
+   "fieldtype": "Link",
+   "label": "Finished Saree Item",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_progress_section",
+   "fieldtype": "Section Break",
+   "label": "Production Progress"
+  },
+  {
+   "fieldname": "capacity",
+   "fieldtype": "Int",
+   "label": "Production Capacity",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "opening_production",
+   "fieldtype": "Int",
+   "label": "Opening Production",
+   "read_only": 1
+  },
+  {
+   "fieldname": "produced_qty",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Produced Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remaining_qty",
+   "fieldtype": "Int",
+   "label": "Remaining Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "completion_percentage",
+   "fieldtype": "Percent",
+   "label": "Completion Percentage",
+   "read_only": 1
+  },
+  {
+   "default": "Assigned",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Assigned\nIn Production\nNear Completion\nCompleted\nDamaged\nReturned\nClosed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "replacement_planning_section",
+   "fieldtype": "Section Break",
+   "label": "Replacement Planning"
+  },
+  {
+   "fieldname": "replacement_threshold",
+   "fieldtype": "Int",
+   "label": "Replacement Threshold",
+   "read_only": 1
+  },
+  {
+   "default": "Not Required",
+   "fieldname": "replacement_status",
+   "fieldtype": "Select",
+   "label": "Replacement Status",
+   "options": "Not Required\nPending Check\nAvailable\nReplenishment Required\nWork Order Created"
+  },
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "label": "Replacement Work Order",
+   "options": "Work Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closure_information_section",
+   "fieldtype": "Section Break",
+   "label": "Closure Information"
+  },
+  {
+   "default": "0",
+   "fieldname": "early_closure_requested",
+   "fieldtype": "Check",
+   "label": "Early Closure Requested"
+  },
+  {
+   "depends_on": "eval:doc.early_closure_requested || doc.status == \"Completed\";\neval:doc.early_closure_requested == 1;",
+   "fieldname": "closure_reason",
+   "fieldtype": "Select",
+   "label": "Closure Reason",
+   "options": "Completed\nPaavu Damage\nThread Breakage\nMachine Issue\nProduction Change\nOther"
+  },
+  {
+   "fieldname": "production_shortfall",
+   "fieldtype": "Int",
+   "label": "Production Shortfall",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closure_date",
+   "fieldtype": "Date",
+   "label": "Closure Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "next_planned_paavu",
+   "fieldtype": "Link",
+   "label": "Next Planned Paavu",
+   "options": "Item"
+  },
+  {
+   "fieldname": "opening_production_cutoff",
+   "fieldtype": "Date",
+   "label": "Opening Production Cutoff"
+  },
+  {
+   "fieldname": "average_weekly_production",
+   "fieldtype": "Float",
+   "label": "Average Weekly Production",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expected_exhaustion_date",
+   "fieldtype": "Date",
+   "label": "Expected Exhaustion Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "replacement_required_by",
+   "fieldtype": "Date",
+   "label": "Replacement Required By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "replacement_serial_no",
+   "fieldtype": "Link",
+   "label": "Replacement Serial No",
+   "options": "Serial No",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-30 16:05:13.216185",
+ "modified_by": "Administrator",
+ "module": "Pattudai",
+ "name": "Paavu Loom Assignment",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Pattudai Production Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Pattudai Stock Manager"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Pattudai Quality Inspector"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

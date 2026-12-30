@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "autoname": "WP-.#####",
+ "creation": "2026-12-21 21:46:03.235836",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "weaver_information_section",
+  "supplier",
+  "weaver_name",
+  "company",
+  "status",
+  "mobile_number",
+  "location",
+  "column_break_3ve2",
+  "warehouse_information_section",
+  "weaver_warehouse",
+  "total_looms",
+  "active_looms",
+  "loom_details_section",
+  "loom_details",
+  "additional_information_section",
+  "remarks",
+  "suspension_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "weaver_information_section",
+   "fieldtype": "Section Break",
+   "label": "Weaver Information"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Supplier",
+   "options": "Supplier",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "supplier.supplier_name",
+   "fieldname": "weaver_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Weaver Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Active\nInactive\nSuspended"
+  },
+  {
+   "fieldname": "suspension_reason",
+   "fieldtype": "Small Text",
+   "label": "Suspension Reason"
+  },
+  {
+   "fieldname": "mobile_number",
+   "fieldtype": "Data",
+   "label": "Mobile Number",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "label": "Location"
+  },
+  {
+   "fieldname": "column_break_3ve2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "warehouse_information_section",
+   "fieldtype": "Section Break",
+   "label": "Warehouse Information"
+  },
+  {
+   "fieldname": "weaver_warehouse",
+   "fieldtype": "Link",
+   "label": "Weaver Warehouse",
+   "options": "Warehouse",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_looms",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Looms",
+   "read_only": 1
+  },
+  {
+   "fieldname": "active_looms",
+   "fieldtype": "Int",
+   "label": "Active Looms",
+   "read_only": 1
+  },
+  {
+   "fieldname": "loom_details_section",
+   "fieldtype": "Section Break",
+   "label": "Loom Details"
+  },
+  {
+   "fieldname": "loom_details",
+   "fieldtype": "Table",
+   "label": "Loom Details",
+   "options": "Weaver Loom"
+  },
+  {
+   "fieldname": "additional_information_section",
+   "fieldtype": "Section Break",
+   "label": "Additional Information"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-21 22:27:36.740852",
+ "modified_by": "Administrator",
+ "module": "Pattudai",
+ "name": "Weaver Profile",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Pattudai Production Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Pattudai Stock Manager"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Pattudai Quality Inspector"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "weaver_name",
+ "track_changes": 1,
+ "naming_rule": "Expression"
+}

@@ -1,33 +1,35 @@
-### Pattudai
+# Pattudai App
 
-Weaver Production and Material Management
+Custom Frappe app for Pattudai Silks and Sarees (weaver production).
 
-### Installation
+## Customization - 01 : Weaver Profile
+Files: weaver_profile.py, weaver_profile.js
+- Stops duplicate looms and counts looms
+- Creates a warehouse for each weaver
+- Shows suspension reason only when suspended
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+## Customization - 02 : Paavu Loom Assignment
+Files: paavu_loom_assignment.py, paavu_loom_assignment.js, assignment_progress.py
+- Checks paavu suits the loom and is in the weaver's warehouse
+- Only one running paavu per loom
+- Calculates remaining quantity and status
+- Early closure saves the shortfall
 
-```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch sr
-bench install-app pattudai
-```
+## Customization - 03 : Receipt Hook
+Files: subcontracting_receipt.py
+- Submit adds sarees to the assignment, cancel takes them back
+- Blocks receipts over the paavu capacity
 
-### Contributing
+## Customization - 04 : Paavu Replacement
+Files: paavu_replacement.py
+- Daily job forecasts when the paavu will finish
+- Uses stock paavu or creates a draft Work Order
 
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+## Customization - 05 : Real Time Alert
+Files: production_alerts.py, production_alerts.js
+- Sends a popup to managers when the status changes
 
-```bash
-cd apps/pattudai
-pre-commit install
-```
-
-Pre-commit is configured to use the following tools for checking and formatting your code:
-
-- ruff
-- eslint
-- prettier
-- pyupgrade
-
-### License
-
-mit
+## Customization - 06 : Weekly Collection
+Files: weekly_collection.py, weekly_collection.js
+- Button on Supplier to enter sarees collected for each loom
+- Creates a draft Subcontracting Receipt for each loom

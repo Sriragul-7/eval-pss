@@ -5,6 +5,29 @@ app_description = "Weaver Production and Material Management"
 app_email = "sriragul76@gmail.com"
 app_license = "mit"
 
+fixtures = [
+    {"dt": "Custom Field", "filters": [["dt", "in", ["Item", "Work Order", "Subcontracting Receipt Item"]]]},
+    {"dt": "Role", "filters": [["name", "like", "Pattudai%"]]},
+]
+
+
+doc_events = {
+    "Subcontracting Receipt":{
+        "before_submit":"pattudai.events.subcontracting_receipt.check_receipt",
+        "on_submit":"pattudai.events.subcontracting_receipt.update_production",
+        "on_cancel":"pattudai.events.subcontracting_receipt.update_production"
+    }
+}
+
+scheduler_events = {
+	"daily": [
+		"pattudai.utils.paavu_replacement.check_all"
+	],
+}
+
+doctype_js = {"Supplier": "public/js/weekly_collection.js"}
+
+
 # Apps
 # ------------------
 
